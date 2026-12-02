@@ -13,6 +13,13 @@ Domain language: read [the glossary](CONTEXT.md) before naming or changing domai
 
 Use Kysely with Postgres for persistence. Keep database invariants in migrations and persistence mapping inside repositories. Prefer explicit read models for non-trivial reads and domain objects for command paths that enforce business rules.
 
+## Migrations
+
+- Create each migration with `node ace make:migration <name>` from `apps/web`, so its file name starts with the time it was created. To change what a migration does before it is merged, keep the timestamp and rename only the words after it.
+- The migrator runs every pending migration in name order, even one older than a migration already applied, so migrations from parallel branches may run in a different order on each database and must not depend on each other.
+- Migrations are append-only: once a migration is on `main`, leave it unchanged. Change the schema with a new migration that also brings the existing rows to the new shape.
+- A migration runs while the previous release still serves. Keep the schema readable and writable by it: add a table, or a column that is nullable or has a default, and drop what it uses one release later. Rename nothing in place: add the new name, and drop the old one once no running release uses it.
+
 ## Design system
 
 Read [the design system guide](docs/agents/design-system.md) before changing `packages/design-system` or extracting UI from an Inertia page.

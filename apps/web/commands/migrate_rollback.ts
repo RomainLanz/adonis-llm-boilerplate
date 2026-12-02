@@ -14,6 +14,7 @@ export default class MigrateRollback extends BaseCommand {
 	async run() {
 		const migrator = new Migrator({
 			db,
+			allowUnorderedMigrations: true,
 			provider: new FileMigrationProvider({ fs, path, migrationFolder: this.app.migrationsPath() }),
 		});
 
