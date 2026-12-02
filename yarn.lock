@@ -961,12 +961,10 @@ __metadata:
     hot-hook: "npm:^1.1.0"
     kysely: "npm:^0.29.9"
     kysely-codegen: "npm:^0.20.0"
-    kysely-postgres-js: "npm:^5.1.0"
     luxon: "npm:^3.7.2"
     pg: "npm:^8.23.1"
     pino-pretty: "npm:^13.2.0"
     playwright: "npm:^1.65.1"
-    postgres: "npm:^4.1.1"
     react: "catalog:"
     react-dom: "catalog:"
     reflect-metadata: "npm:^0.2.2"
@@ -6037,19 +6035,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"kysely-postgres-js@npm:^5.1.0":
-  version: 5.1.0
-  resolution: "kysely-postgres-js@npm:5.1.0"
-  peerDependencies:
-    kysely: ">= 0.29.0 < 1"
-    postgres: ">= 3.4.0 < 5"
-  peerDependenciesMeta:
-    postgres:
-      optional: true
-  checksum: 10c0/e5a597ff9b421784ca1fd02b28fc7e8969bd992810c2f98376af9345bed88b5e686550fd74822348c9a4378f427abaa4e757d9f323a8c5e33137e273e46c45d2
-  languageName: node
-  linkType: hard
-
 "kysely@npm:^0.29.9":
   version: 0.29.9
   resolution: "kysely@npm:0.29.9"
@@ -7154,13 +7139,6 @@ __metadata:
   dependencies:
     xtend: "npm:^4.0.0"
   checksum: 10c0/c1734c3cb79e7f22579af0b268a463b1fa1d084e742a02a7a290c4f041e349456f3bee3b4ee0bb3f226828597f7b76deb615c1b857db9a742c45520100456272
-  languageName: node
-  linkType: hard
-
-"postgres@npm:^4.1.1":
-  version: 4.1.1
-  resolution: "postgres@npm:4.1.1"
-  checksum: 10c0/55d67cedf142bde1970377dda36c72d437a3ea4f2661c4765ba83eb544f1840b14b55fc17f59e52fb4bf0051b79d6c986d66dcb688bae4baf6beda961a7d13b5
   languageName: node
   linkType: hard
 

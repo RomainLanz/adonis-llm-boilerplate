@@ -1,5 +1,5 @@
 import { inject } from '@adonisjs/core';
-import postgres from 'postgres';
+import pg from 'pg';
 import { err, ok, type Result } from '#core/result';
 import { EmailAddress } from '#identity/domain/email_address';
 import { User } from '#identity/domain/user';
@@ -56,9 +56,9 @@ export class UserRepository {
 			return ok(this.#toDomain(record));
 		} catch (error) {
 			if (
-				error instanceof postgres.PostgresError &&
+				error instanceof pg.DatabaseError &&
 				error.code === '23505' &&
-				error.constraint_name === 'users_email_unique'
+				error.constraint === 'users_email_unique'
 			) {
 				return err({ type: 'email_already_taken' });
 			}

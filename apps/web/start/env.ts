@@ -25,6 +25,7 @@ const env = await Env.create(new URL('../', import.meta.url), {
 
 	// Database
 	DATABASE_URL: Env.schema.secret(),
+	DATABASE_POOL_SIZE: Env.schema.number.optional(),
 
 	// Session
 	SESSION_DRIVER: Env.schema.enum(['cookie', 'memory'] as const),
