@@ -17,7 +17,9 @@ export interface RegisterUserParams {
 export interface InvalidPasswordError {
 	type: 'invalid_password';
 }
+
 export type RegisterUserError = CreateUserError | InvalidEmailAddressError | InvalidPasswordError;
+
 export type RegisterUserResult = Result<User, RegisterUserError>;
 
 @inject()

@@ -16,6 +16,7 @@ export default class Migrate extends BaseCommand {
 			db,
 			provider: new FileMigrationProvider({ fs, path, migrationFolder: this.app.migrationsPath() }),
 		});
+
 		const { error, results } = await migrator.migrateToLatest();
 		results?.forEach((result) => this.logger.info(`${result.migrationName}: ${result.status}`));
 

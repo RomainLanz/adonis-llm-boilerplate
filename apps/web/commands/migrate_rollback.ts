@@ -16,6 +16,7 @@ export default class MigrateRollback extends BaseCommand {
 			db,
 			provider: new FileMigrationProvider({ fs, path, migrationFolder: this.app.migrationsPath() }),
 		});
+
 		const { error, results } = await migrator.migrateDown();
 		results?.forEach((result) => this.logger.info(`${result.migrationName}: ${result.status}`));
 

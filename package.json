@@ -14,7 +14,6 @@
     "dev": "yarn workspace @boilerplate/web dev",
     "storybook": "yarn workspace @boilerplate/design-system storybook",
     "test": "yarn workspace @boilerplate/web test",
-    "test:lint": "node --test tools/oxlint/tenkai/rules/*.test.mjs",
     "docker:up": "docker compose up -d",
     "docker:down": "docker compose down",
     "lint": "oxlint",
@@ -25,10 +24,9 @@
     "typecheck": "yarn workspaces foreach -A run typecheck"
   },
   "devDependencies": {
-    "@oxlint/plugins": "1.89.0",
-    "eslint": "^10.13.0",
-    "oxfmt": "^0.74.0",
-    "oxlint": "1.89.0"
+    "@boringnode/tooling": "^0.1.0",
+    "oxfmt": "^0.80.0",
+    "oxlint": "1.95.0"
   },
   "engines": {
     "node": ">=24.0.0"

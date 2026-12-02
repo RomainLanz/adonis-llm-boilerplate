@@ -25,6 +25,7 @@ test.group('Create user command', (group) => {
 			createdAt: new Date('2026-01-01T00:00:00Z'),
 			updatedAt: null,
 		});
+
 		// SAFETY: The command only calls `execute`; this focused double implements that contract.
 		const registerUser = {
 			execute(params: RegisterUserParams) {
@@ -36,6 +37,7 @@ test.group('Create user command', (group) => {
 
 		app.container.swap(RegisterUser, () => registerUser);
 		const ace = await app.container.make('ace');
+
 		const command = await ace.exec('create:user', [
 			'--name=  Ada Lovelace  ',
 			'--email=  ADA@example.com  ',
@@ -66,6 +68,7 @@ test.group('Create user command', (group) => {
 			createdAt: new Date('2026-01-01T00:00:00Z'),
 			updatedAt: null,
 		});
+
 		// SAFETY: The command only calls `execute`; this focused double implements that contract.
 		const registerUser = {
 			execute(params: RegisterUserParams) {

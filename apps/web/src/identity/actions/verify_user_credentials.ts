@@ -13,6 +13,7 @@ export interface VerifyUserCredentialsParams {
 export interface VerifyUserCredentialsError {
 	type: 'invalid_credentials';
 }
+
 export type VerifyUserCredentialsResult = Result<User, VerifyUserCredentialsError>;
 
 @inject()

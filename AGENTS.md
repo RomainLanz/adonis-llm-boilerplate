@@ -1,6 +1,6 @@
 <critical>
 - Use Yarn workspaces and keep `yarn.lock` synchronized with dependency changes.
-- Use Oxlint and Oxfmt as the only linting and formatting tools; their root config files own code style.
+- Use Oxlint and Oxfmt as the only linting and formatting tools. Their root config files extend the `@boringnode/tooling` presets; override rules there instead of adding local plugins.
 - Treat `apps/web/.adonisjs/` and `apps/web/types/db.ts` as generated code. Regenerate them through Adonis or `yarn workspace @boilerplate/web db:codegen`.
 - Keep delivery dependencies pointing from `apps/web/app` to `apps/web/src`; application modules never import from `app`.
 </critical>
@@ -19,4 +19,4 @@ Read [the design system guide](docs/agents/design-system.md) before changing `pa
 
 ## Verification
 
-Run `yarn lint`, `yarn format`, `yarn typecheck`, and `yarn test` before committing. Run `yarn test:lint` as well when changing `tools/oxlint` or `oxlint.config.ts`. Custom lint rules live under the `tenkai/` namespace; see [the lint rules guide](tools/oxlint/README.md) before disabling one. Use Conventional Commits.
+Run `yarn lint`, `yarn format`, `yarn typecheck`, and `yarn test` before committing. Custom lint rules come from `@boringnode/tooling` under the `boringnode/` and `anti-slop/` namespaces; its README lists them. Disable one only at a genuine boundary, locally, with a comment explaining why. Type assertions need a nearby `SAFETY:` comment naming the checked invariant. Use Conventional Commits.

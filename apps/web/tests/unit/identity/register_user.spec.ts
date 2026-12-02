@@ -17,6 +17,7 @@ interface CreateUserPayload {
 test.group('RegisterUser', () => {
 	test('rejects an invalid email before starting a transaction', async ({ assert }) => {
 		let transactionStarted = false;
+
 		const transactions: TransactionManager = {
 			run() {
 				transactionStarted = true;
@@ -27,6 +28,7 @@ test.group('RegisterUser', () => {
 				throw new Error('The database should not be accessed');
 			},
 		};
+
 		// SAFETY: Invalid input returns before RegisterUser can access the repository.
 		const registerUser = new RegisterUser({} as UserRepository, transactions);
 
@@ -42,6 +44,7 @@ test.group('RegisterUser', () => {
 
 	test('rejects a password outside the policy before starting a transaction', async ({ assert }) => {
 		let transactionStarted = false;
+
 		const transactions: TransactionManager = {
 			run() {
 				transactionStarted = true;
@@ -52,6 +55,7 @@ test.group('RegisterUser', () => {
 				throw new Error('The database should not be accessed');
 			},
 		};
+
 		// SAFETY: Invalid input returns before RegisterUser can access the repository.
 		const registerUser = new RegisterUser({} as UserRepository, transactions);
 
@@ -67,6 +71,7 @@ test.group('RegisterUser', () => {
 
 	test('normalizes user data before persistence', async ({ assert }) => {
 		let receivedPayload: CreateUserPayload | undefined;
+
 		// SAFETY: RegisterUser only calls `createUser` on its repository dependency.
 		const users = {
 			createUser(payload: CreateUserPayload) {
@@ -83,12 +88,14 @@ test.group('RegisterUser', () => {
 				);
 			},
 		} as UserRepository;
+
 		// SAFETY: RegisterUser only calls `run` on its transaction dependency.
 		const transactions = {
 			run<T>(callback: () => Promise<T>) {
 				return callback();
 			},
 		} as TransactionManager;
+
 		const registerUser = new RegisterUser(users, transactions);
 
 		const result = await registerUser.execute({

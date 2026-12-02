@@ -10,6 +10,7 @@
 */
 
 await import('reflect-metadata');
+
 const { Ignitor, prettyPrintError } = await import('@adonisjs/core');
 
 /**

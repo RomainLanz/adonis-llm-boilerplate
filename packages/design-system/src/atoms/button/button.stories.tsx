@@ -12,12 +12,14 @@ const meta = {
 } satisfies Meta<typeof Button>;
 
 export default meta;
+
 type Story = StoryObj<typeof meta>;
 
 export const Primary: Story = {};
 export const Secondary: Story = { args: { intent: 'secondary' } };
 export const Loading: Story = { args: { loading: true } };
 export const Disabled: Story = { args: { disabled: true } };
+
 export const AsLink: Story = {
 	render: (args) => (
 		<Button {...args} asChild>

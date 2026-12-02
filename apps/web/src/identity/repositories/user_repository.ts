@@ -9,6 +9,7 @@ import type { Users } from '#types/db';
 import type { Selectable } from 'kysely';
 
 const userColumns = ['id', 'name', 'email', 'password', 'created_at', 'updated_at'] as const;
+
 type UserRecord = Pick<Selectable<Users>, (typeof userColumns)[number]>;
 
 interface CreateUserPayload {

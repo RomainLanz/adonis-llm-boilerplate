@@ -32,12 +32,13 @@ const env = await Env.create(new URL('../', import.meta.url), {
 try {
 	const databaseUrl = new URL(env.get('DATABASE_URL').release());
 
-	if (
-		!['postgres:', 'postgresql:'].includes(databaseUrl.protocol) ||
-		!databaseUrl.hostname ||
-		!databaseUrl.pathname ||
-		databaseUrl.pathname === '/'
-	) {
+	const namesPostgresDatabase =
+		['postgres:', 'postgresql:'].includes(databaseUrl.protocol) &&
+		databaseUrl.hostname !== '' &&
+		databaseUrl.pathname !== '' &&
+		databaseUrl.pathname !== '/';
+
+	if (!namesPostgresDatabase) {
 		throw new Error();
 	}
 } catch {

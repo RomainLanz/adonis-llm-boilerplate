@@ -1,34 +1,21 @@
-export default {
-	$schema: './node_modules/oxfmt/configuration_schema.json',
-	experimentalTailwindcss: {
-		functions: ['tv'],
-	},
-	arrowParens: 'always',
-	bracketSpacing: true,
+import { boringnodePreset } from '@boringnode/tooling/oxfmt';
+
+export default boringnodePreset({
 	ignorePatterns: [
 		'**/.adonisjs/**',
 		'**/build/**',
-		'**/tmp/**',
+		'**/dist/**',
+		'**/node_modules/**',
+		'**/package.json',
 		'**/public/assets/**',
 		'**/storybook-static/**',
-		'**/package.json',
+		'**/tmp/**',
 		'.agent/**',
 		'.agents/**',
 		'.claude/**',
 		'.codex/**',
 		'apps/web/types/db.ts',
 	],
-	printWidth: 120,
-	quoteProps: 'consistent',
-	semi: true,
-	singleQuote: true,
-	sortImports: {
-		groups: ['side_effect', 'builtin', 'external', 'internal', 'parent', 'sibling', 'index', 'type', 'unknown'],
-		internalPattern: ['#', '~/'],
-		newlinesBetween: false,
-		order: 'asc',
-	},
-	trailingComma: 'all',
+	// `.editorconfig` sets indent_size = 4, which OXFmt would read as the tab width and use to re-wrap lines.
 	tabWidth: 2,
-	useTabs: true,
-};
+});

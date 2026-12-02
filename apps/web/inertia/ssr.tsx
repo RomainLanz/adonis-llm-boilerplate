@@ -6,6 +6,8 @@ import ReactDOMServer from 'react-dom/server';
 import { client } from '~/client';
 import Layout from '~/layouts/default';
 
+// Adonis passes its PageObject, which lacks fields of Inertia's Page such as `rememberedState`.
+// eslint-disable-next-line typescript/no-explicit-any
 export default function render(page: any) {
 	return createInertiaApp({
 		page,

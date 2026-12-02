@@ -27,6 +27,7 @@ export default class CreateUser extends BaseCommand {
 		const email = this.email ?? (await this.prompt.ask<string>('What is the user email?'));
 		const password = this.password ?? (await this.prompt.secure<string>('What is the user password?'));
 		const registerUser = await this.app.container.make(RegisterUser);
+
 		const result = await registerUser.execute({
 			name,
 			email,
