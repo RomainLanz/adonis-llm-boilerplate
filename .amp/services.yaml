@@ -1,0 +1,12 @@
+services:
+  web:
+    # Adonis reads PORT from the environment, which Amp sets.
+    command: 'HOST=0.0.0.0 PATH="$HOME/.local/bin:$PATH" yarn dev'
+    portal:
+      title: Web
+      description: AdonisJS application in development.
+  storybook:
+    command: 'PATH="$HOME/.local/bin:$PATH" yarn workspace @boilerplate/design-system exec storybook dev --host 0.0.0.0 --port "$PORT" --no-open'
+    portal:
+      title: Storybook
+      description: Design system components.

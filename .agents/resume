@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Restarts the services of .agents/setup after an orb resumes.
+set -euo pipefail
+
+if pg_isready --host localhost --port 5432 --quiet; then
+	echo "PostgreSQL is ready"
+else
+	read -r postgres_version postgres_cluster _ < <(pg_lsclusters --no-header | head -n 1)
+	sudo pg_ctlcluster "$postgres_version" "$postgres_cluster" start
+	pg_isready --host localhost --port 5432 --timeout 5
+fi

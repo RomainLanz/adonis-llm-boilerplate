@@ -22,6 +22,9 @@ export default defineConfig({
 	},
 
 	server: {
+		// Hosts of Amp orb portals, which proxy the development server.
+		allowedHosts: ['.onamp.dev', '.e2b.app'],
+
 		watch: {
 			ignored: ['**/storage/**', '**/tmp/**'],
 		},

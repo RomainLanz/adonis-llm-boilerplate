@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# Prepares an Amp orb: Yarn, dependencies, a local PostgreSQL with the development and test
+# databases of apps/web/.env.example and apps/web/.env.test, and the application environment.
+set -euo pipefail
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$repo_root"
+
+echo "Enabling Corepack"
+# Recent Node releases no longer bundle Corepack, and the orb image ships Yarn 1 in /usr/local/bin.
+# Install Corepack in ~/.local/bin, ahead of it on PATH, so its yarn shim runs the Yarn of package.json.
+export PATH="$HOME/.local/bin:$PATH"
+if [[ ! -x "$HOME/.local/bin/corepack" ]]; then
+	npm install --global --prefix "$HOME/.local" corepack@latest
+fi
+corepack enable --install-directory "$HOME/.local/bin"
+COREPACK_ENABLE_DOWNLOAD_PROMPT=0 yarn --version >/dev/null
+
+profile_marker="# adonis-llm-boilerplate PATH"
+if ! grep -Fqx "$profile_marker" "$HOME/.bash_profile" 2>/dev/null; then
+	printf '\n%s\nexport PATH="$HOME/.local/bin:$PATH"\n' "$profile_marker" >> "$HOME/.bash_profile"
+fi
+
+echo "Installing JavaScript dependencies"
+yarn install --immutable
+
+echo "Configuring PostgreSQL"
+if ! command -v pg_lsclusters >/dev/null 2>&1; then
+	sudo apt-get update
+	sudo apt-get install -y postgresql
+fi
+
+read -r postgres_version postgres_cluster _ < <(pg_lsclusters --no-header | head -n 1)
+postgres_config_dir="/etc/postgresql/$postgres_version/$postgres_cluster/conf.d"
+postgres_config="$(cat <<'CONF'
+# Development settings for Amp orbs: durability is not needed for local data.
+port = 5432
+fsync = off
+synchronous_commit = off
+full_page_writes = off
+CONF
+)"
+if [[ "$(sudo cat "$postgres_config_dir/amp-orb.conf" 2>/dev/null || true)" != "$postgres_config" ]]; then
+	sudo mkdir -p "$postgres_config_dir"
+	printf '%s\n' "$postgres_config" | sudo tee "$postgres_config_dir/amp-orb.conf" >/dev/null
+	sudo pg_ctlcluster "$postgres_version" "$postgres_cluster" restart
+elif ! pg_isready --host localhost --port 5432 --quiet; then
+	sudo pg_ctlcluster "$postgres_version" "$postgres_cluster" start
+fi
+
+psql_admin() {
+	sudo -u postgres psql --port 5432 --dbname postgres --tuples-only --no-align "$@"
+}
+
+if [[ "$(psql_admin --command "SELECT 1 FROM pg_roles WHERE rolname = 'app'")" != 1 ]]; then
+	psql_admin --command "CREATE ROLE app LOGIN CREATEDB PASSWORD 'app'"
+fi
+for database in app app_test; do
+	if [[ "$(psql_admin --command "SELECT 1 FROM pg_database WHERE datname = '$database'")" != 1 ]]; then
+		sudo -u postgres createdb --port 5432 --owner app "$database"
+	fi
+done
+
+echo "Preparing the application environment"
+if [[ ! -f apps/web/.env ]]; then
+	cp apps/web/.env.example apps/web/.env
+fi
+if grep -q '^APP_KEY=$' apps/web/.env; then
+	(cd apps/web && node ace generate:key)
+fi
+
+# The test runner migrates app_test itself.
+echo "Migrating the development database"
+(cd apps/web && node ace migrate)
+
+echo "Orb setup complete"
