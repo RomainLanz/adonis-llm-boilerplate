@@ -1,4 +1,5 @@
 import { defineConfig, drivers } from '@adonisjs/core/hash';
+import app from '@adonisjs/core/services/app';
 
 /**
  * Hashing configuration.
@@ -27,8 +28,10 @@ const hashConfig = defineConfig({
 			 * - Keep values practical for your slowest production machine.
 			 *
 			 * Node constraint: value must be a power of two greater than 1.
+			 *
+			 * Tests use 1024: their hashes need not resist brute force, and each hash at 16384 costs ~40 ms.
 			 */
-			cost: 16384,
+			cost: app.inTest ? 1024 : 16384,
 
 			/**
 			 * Block size (Node alias: r / blockSize).
