@@ -1,12 +1,11 @@
 import { inject } from '@adonisjs/core';
-import pg from 'pg';
+import { sql, type Selectable } from 'kysely';
 import { err, ok, type Result } from '#core/result';
 import { EmailAddress } from '#identity/domain/email_address';
 import { User } from '#identity/domain/user';
 import { UserIdentifier } from '#identity/domain/user_identifier';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { Users } from '#types/db';
-import type { Selectable } from 'kysely';
 
 const userColumns = ['id', 'name', 'email', 'password', 'created_at', 'updated_at'] as const;
 
@@ -38,33 +37,30 @@ export class InvalidPersistedUserError extends Error {
 export class UserRepository {
 	constructor(private readonly transactions: TransactionManager) {}
 
+	/**
+	 * Inserts the user, or returns `email_already_taken` when `users_email_unique` already holds the
+	 * address. The conflict is skipped instead of raised, so it does not abort the caller's transaction.
+	 */
 	async createUser(payload: CreateUserPayload): Promise<Result<User, CreateUserError>> {
-		try {
-			const record = await this.transactions
-				.currentDatabase()
-				.insertInto('users')
-				.values({
-					id: payload.id.toString(),
-					name: payload.name,
-					email: payload.email.toString(),
-					password: payload.passwordHash,
-					updated_at: null,
-				})
-				.returning(userColumns)
-				.executeTakeFirstOrThrow();
+		const record = await this.transactions
+			.currentDatabase()
+			.insertInto('users')
+			.values({
+				id: payload.id.toString(),
+				name: payload.name,
+				email: payload.email.toString(),
+				password: payload.passwordHash,
+				updated_at: null,
+			})
+			.onConflict((conflict) => conflict.expression(sql`lower(email)`).doNothing())
+			.returning(userColumns)
+			.executeTakeFirst();
 
-			return ok(this.#toDomain(record));
-		} catch (error) {
-			if (
-				error instanceof pg.DatabaseError &&
-				error.code === '23505' &&
-				error.constraint === 'users_email_unique'
-			) {
-				return err({ type: 'email_already_taken' });
-			}
-
-			throw error;
+		if (!record) {
+			return err({ type: 'email_already_taken' });
 		}
+
+		return ok(this.#toDomain(record));
 	}
 
 	async findUserByEmail(email: EmailAddress) {
