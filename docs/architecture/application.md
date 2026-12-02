@@ -41,6 +41,8 @@ Create only the folders a capability needs. Introduce a shared abstraction once 
 
 ## Inertia controllers
 
+See [the Inertia conventions](inertia.md) for props, forms, redirects, and errors.
+
 Controllers are delivery adapters with at most two public methods. Register the method explicitly in the route:
 
 - `render` composes Queries and renders the Inertia page;

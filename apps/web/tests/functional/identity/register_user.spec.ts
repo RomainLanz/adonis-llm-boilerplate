@@ -26,10 +26,7 @@ test.group('Register user', (group) => {
 	test('refuses an email already taken in another case', async ({ client, assert }) => {
 		await client.post('/signup').form(form);
 
-		const response = await client
-			.post('/signup')
-			.header('referer', '/signup')
-			.form({ ...form, email: 'ADA@example.com' });
+		const response = await client.post('/signup').form({ ...form, email: 'ADA@example.com' });
 
 		response.assertStatus(302);
 		response.assertHeader('location', '/signup');

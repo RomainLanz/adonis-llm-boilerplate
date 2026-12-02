@@ -9,6 +9,8 @@
 
 Architecture: read [the application architecture](docs/architecture/application.md) before adding or refactoring controllers, Actions, Queries, repositories, domain objects, jobs, or capability boundaries.
 
+Inertia: read [the Inertia conventions](docs/architecture/inertia.md) before changing controllers, pages, props, forms, or the Inertia middleware.
+
 Domain language: read [the glossary](CONTEXT.md) before naming or changing domain concepts.
 
 Use Kysely with Postgres for persistence. Keep database invariants in migrations and persistence mapping inside repositories. Prefer explicit read models for non-trivial reads and domain objects for command paths that enforce business rules.

@@ -13,6 +13,8 @@ export default class LoginController {
 	constructor(private readonly verifyUserCredentials: VerifyUserCredentials) {}
 
 	render({ inertia }: HttpContext) {
+		inertia.clearHistory();
+
 		return inertia.render('auth/login', {});
 	}
 
@@ -23,7 +25,7 @@ export default class LoginController {
 		if (!result.ok) {
 			session.flash('error', 'Invalid credentials');
 
-			return response.redirect().back();
+			return response.redirect().toRoute('session.create');
 		}
 
 		await auth.use('web').login(result.value);

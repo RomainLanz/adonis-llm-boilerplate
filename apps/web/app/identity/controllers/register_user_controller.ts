@@ -22,6 +22,8 @@ export default class RegisterUserController {
 	constructor(private readonly registerUser: RegisterUser) {}
 
 	render({ inertia }: HttpContext) {
+		inertia.clearHistory();
+
 		return inertia.render('auth/signup', {});
 	}
 
@@ -32,7 +34,7 @@ export default class RegisterUserController {
 		if (!result.ok) {
 			session.flash('error', errorMessages[result.error.type]);
 
-			return response.redirect().back();
+			return response.redirect().toRoute('new_account.create');
 		}
 
 		await auth.use('web').login(result.value);
