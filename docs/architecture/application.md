@@ -136,7 +136,7 @@ type RegisterUserError = { type: 'email_already_taken' };
 
 Expected errors contain stable application facts, not HTTP statuses, form field names, redirects, or translated messages. The controller maps every variant to its delivery behavior.
 
-Throw for unexpected infrastructure failures, invalid persisted data, broken configuration, and impossible states. Code in `src/**` does not throw Adonis or HTTP-aware exceptions.
+Throw for unexpected infrastructure failures, invalid persisted data, broken configuration, and impossible states. Throw a dedicated exception class named for the failure, not a bare `Error`, so callers identify it by type; keep the original `cause` when translating a failure. Code in `src/**` does not throw Adonis or HTTP-aware exceptions. See [ADR 0004](../adr/0004-use-result-for-expected-business-outcomes.md).
 
 ## Transactions and persistence
 

@@ -23,6 +23,17 @@ export interface CreateUserError {
 	type: 'email_already_taken';
 }
 
+/**
+ * Thrown when a `users` row no longer satisfies the invariants of `User`, such as an email
+ * address that `EmailAddress` refuses. It means corrupted data, not a business outcome.
+ */
+export class InvalidPersistedUserError extends Error {
+	constructor(readonly userId: string) {
+		super(`User "${userId}" has an invalid persisted email address`);
+		this.name = 'InvalidPersistedUserError';
+	}
+}
+
 @inject()
 export class UserRepository {
 	constructor(private readonly transactions: TransactionManager) {}
@@ -82,7 +93,7 @@ export class UserRepository {
 		const email = EmailAddress.create(record.email);
 
 		if (!email.ok) {
-			throw new Error(`Invalid email address persisted for user ${record.id}`);
+			throw new InvalidPersistedUserError(record.id);
 		}
 
 		return User.create({
