@@ -1,0 +1,11 @@
+{
+	"extends": "./tsconfig.json",
+	"references": [{ "path": "./tsconfig.inertia.json" }],
+	"exclude": [
+		"${configDir}/inertia/**",
+		"${configDir}/node_modules/**",
+		"${configDir}/build/**",
+		"${configDir}/tests/**",
+		"${configDir}/bin/test.ts"
+	]
+}

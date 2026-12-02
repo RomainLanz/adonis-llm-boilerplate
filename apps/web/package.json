@@ -19,7 +19,7 @@
   },
   "scripts": {
     "start": "node bin/server.js",
-    "build": "node ace build",
+    "build": "node ace build --tsconfig tsconfig.build.json",
     "dev": "node ace serve --hmr",
     "test": "node ace test",
     "typecheck": "tsc --noEmit && tsc --noEmit --project inertia/tsconfig.json",
