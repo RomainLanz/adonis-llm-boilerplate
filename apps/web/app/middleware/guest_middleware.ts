@@ -22,7 +22,7 @@ export default class GuestMiddleware {
 			if (isAuthenticated) {
 				ctx.session.reflash();
 
-				return ctx.response.redirect(this.redirectTo, true);
+				return ctx.response.redirect(this.redirectTo);
 			}
 		}
 

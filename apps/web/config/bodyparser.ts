@@ -44,9 +44,12 @@ const bodyParserConfig = defineConfig({
 	 */
 	multipart: {
 		/**
-		 * Automatically process uploaded files into the system tmp directory.
+		 * Route patterns whose uploaded files are written to the system tmp directory, such as
+		 * '/account/avatar'. Every other route leaves a multipart body unread, so a request cannot
+		 * fill the disk before auth and the controller refuse it. A pattern must match
+		 * `ctx.route.pattern` exactly: update it when an upload route moves.
 		 */
-		autoProcess: true,
+		autoProcess: [],
 
 		/**
 		 * Normalize empty string values to null.
@@ -59,9 +62,10 @@ const bodyParserConfig = defineConfig({
 		processManually: [],
 
 		/**
-		 * Maximum accepted payload size for multipart requests.
+		 * Maximum accepted payload size for multipart requests. Raise it to the largest file
+		 * an upload route takes.
 		 */
-		limit: '20mb',
+		limit: '2mb',
 
 		/**
 		 * Content types handled by the multipart parser.

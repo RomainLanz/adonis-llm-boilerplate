@@ -20,6 +20,12 @@ export const http = defineConfig({
 	generateRequestId: true,
 
 	/**
+	 * Proxies trusted to set X-Forwarded-For, in proxy-addr syntax (comma-separated).
+	 * `request.ip()` relies on it, so list every reverse proxy in front of the application.
+	 */
+	trustProxy: env.get('TRUSTED_PROXIES', 'loopback'),
+
+	/**
 	 * Allow HTTP method spoofing via the "_method" form/query parameter.
 	 * This lets HTML forms target PUT/PATCH/DELETE routes while still
 	 * submitting with POST.
@@ -33,16 +39,24 @@ export const http = defineConfig({
 	useAsyncLocalStorage: false,
 
 	/**
+	 * Match routes with a segment tree instead of scanning every route in order.
+	 * Precedence stays the registration order, so the first matching route still wins.
+	 */
+	router: {
+		matcher: 'tree',
+	},
+
+	/**
 	 * Redirect configuration controls the behavior of
 	 * response.redirect().back() and query string forwarding.
 	 */
 	redirect: {
 		/**
-		 * When enabled, all redirects automatically carry over the current
-		 * request's query string parameters to the redirect destination.
-		 * Use withQs(false) to opt out for a specific redirect.
+		 * Redirects carry only the query string they set with withQs(). Forwarding it
+		 * by default copies secrets such as OAuth authorization codes into the next URL,
+		 * including redirects made by middleware before a controller runs.
 		 */
-		forwardQueryString: true,
+		forwardQueryString: false,
 	},
 
 	/**

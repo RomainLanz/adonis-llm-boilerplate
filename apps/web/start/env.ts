@@ -17,6 +17,7 @@ const env = await Env.create(new URL('../', import.meta.url), {
 	PORT: Env.schema.number(),
 	HOST: Env.schema.string({ format: 'host' }),
 	LOG_LEVEL: Env.schema.string(),
+	TRUSTED_PROXIES: Env.schema.string.optional(),
 
 	// App
 	APP_KEY: Env.schema.secret(),
