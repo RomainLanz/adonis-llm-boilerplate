@@ -7,8 +7,8 @@
 import type { InferData, InferVariants } from '@adonisjs/core/types/transformers'
 import type { InferSharedProps, InferFlashData } from '@adonisjs/inertia/types'
 import type IdentityAccountDetailsTransformer from '#app/identity/transformers/account_details_transformer'
-import type UserTransformer from '#app/transformers/user_transformer'
-import type InertiaMiddleware from '#app/middleware/inertia_middleware'
+import type IdentityUserTransformer from '#app/identity/transformers/user_transformer'
+import type InertiaMiddleware from '#app/shared/middleware/inertia_middleware'
 
 export namespace Data {
   export namespace Identity {
@@ -16,10 +16,10 @@ export namespace Data {
     export namespace AccountDetails {
       export type Variants = InferVariants<IdentityAccountDetailsTransformer>
     }
-  }
-  export type User = InferData<UserTransformer>
-  export namespace User {
-    export type Variants = InferVariants<UserTransformer>
+    export type User = InferData<IdentityUserTransformer>
+    export namespace User {
+      export type Variants = InferVariants<IdentityUserTransformer>
+    }
   }
   export type SharedProps = InferSharedProps<InertiaMiddleware>
   export type FlashMessages = InferFlashData<InertiaMiddleware>

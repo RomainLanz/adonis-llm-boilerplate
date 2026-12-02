@@ -15,7 +15,7 @@ import server from '@adonisjs/core/services/server';
  * The error handler is used to convert an exception
  * to a HTTP response.
  */
-server.errorHandler(() => import('#app/exceptions/handler'));
+server.errorHandler(() => import('#app/shared/exceptions/handler'));
 
 /**
  * The server middleware stack runs middleware on all the HTTP
@@ -23,11 +23,11 @@ server.errorHandler(() => import('#app/exceptions/handler'));
  * the request URL.
  */
 server.use([
-	() => import('#app/middleware/container_bindings_middleware'),
+	() => import('#app/shared/middleware/container_bindings_middleware'),
 	() => import('@adonisjs/static/static_middleware'),
 	() => import('@adonisjs/cors/cors_middleware'),
 	() => import('@adonisjs/vite/vite_middleware'),
-	() => import('#app/middleware/inertia_middleware'),
+	() => import('#app/shared/middleware/inertia_middleware'),
 ]);
 
 /**
@@ -39,7 +39,7 @@ router.use([
 	() => import('@adonisjs/session/session_middleware'),
 	() => import('@adonisjs/shield/shield_middleware'),
 	() => import('@adonisjs/auth/initialize_auth_middleware'),
-	() => import('#app/middleware/silent_auth_middleware'),
+	() => import('#app/identity/middleware/silent_auth_middleware'),
 ]);
 
 /**
@@ -47,6 +47,6 @@ router.use([
  * the routes or the routes group.
  */
 export const middleware = router.named({
-	guest: () => import('#app/middleware/guest_middleware'),
-	auth: () => import('#app/middleware/auth_middleware'),
+	guest: () => import('#app/identity/middleware/guest_middleware'),
+	auth: () => import('#app/identity/middleware/auth_middleware'),
 });

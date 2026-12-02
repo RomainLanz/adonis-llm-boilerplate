@@ -134,7 +134,7 @@ export default defineConfig({
 					source: './app',
 					importAlias: '#app',
 					glob: ['**/transformers/**/*.ts'],
-					inertiaMiddlewareImportPath: '#app/middleware/inertia_middleware',
+					inertiaMiddlewareImportPath: '#app/shared/middleware/inertia_middleware',
 				},
 			}),
 			indexPages({ framework: 'react' }),

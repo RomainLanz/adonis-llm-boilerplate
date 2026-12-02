@@ -23,8 +23,12 @@ Organize by business capability before technical layer:
 app/
   identity/
     controllers/
+    middleware/
     transformers/
     routes.ts
+  shared/
+    exceptions/
+    middleware/
 src/
   identity/
     actions/

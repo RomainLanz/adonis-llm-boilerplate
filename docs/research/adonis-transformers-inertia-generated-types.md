@@ -33,8 +33,8 @@ Primary sources:
 
 - [`apps/web/adonisrc.ts`](../../apps/web/adonisrc.ts) enables transformer indexing with shared props, scans both transformer locations under `app`, points at the Inertia middleware, and indexes React pages.
 - [`apps/web/app/identity/controllers/account_controller.ts`](../../apps/web/app/identity/controllers/account_controller.ts) passes `AccountDetailsTransformer.transform(account)` directly to `inertia.render()`, matching the documented Inertia integration.
-- [`apps/web/app/middleware/inertia_middleware.ts`](../../apps/web/app/middleware/inertia_middleware.ts) transforms the shared authenticated user and declares the server-side shared-props augmentation.
-- [`apps/web/inertia/types.ts`](../../apps/web/inertia/types.ts) consumes `Data.SharedProps`, augments `@inertiajs/core`, and exposes an `InertiaProps` helper. The generated [`apps/web/.adonisjs/client/data.d.ts`](../../apps/web/.adonisjs/client/data.d.ts) already contains `Data.Identity.AccountDetails`, `Data.User`, `Data.SharedProps`, and `Data.FlashMessages`.
+- [`apps/web/app/shared/middleware/inertia_middleware.ts`](../../apps/web/app/shared/middleware/inertia_middleware.ts) transforms the shared authenticated user and declares the server-side shared-props augmentation.
+- [`apps/web/inertia/types.ts`](../../apps/web/inertia/types.ts) consumes `Data.SharedProps`, augments `@inertiajs/core`, and exposes an `InertiaProps` helper. The generated [`apps/web/.adonisjs/client/data.d.ts`](../../apps/web/.adonisjs/client/data.d.ts) already contains `Data.Identity.AccountDetails`, `Data.Identity.User`, `Data.SharedProps`, and `Data.FlashMessages`.
 - [`apps/web/inertia/layouts/default.tsx`](../../apps/web/inertia/layouts/default.tsx) already consumes the generated `Data.SharedProps`; `home`, authentication, and error pages currently have no page-specific backend resource payload to replace with a transformer type.
 
 ### Concrete gap addressed
